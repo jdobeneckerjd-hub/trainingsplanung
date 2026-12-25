@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Trainingsplanung</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="kopf">
+  <div class="reihe"><select id="wer" aria-label="Sportler" hidden></select><button id="sync" data-act="syncknopf"></button></div>
+  <nav aria-label="Bereiche">
+    <button data-act="tab" data-tab="sportler">Sportler</button>
+    <button data-act="tab" data-tab="jahr">Jahr</button>
+    <button data-act="tab" data-tab="phasen">Phasen</button>
+    <button data-act="tab" data-tab="einstellungen">Einstellungen</button>
+  </nav>
+</header>
+<main id="inhalt" tabindex="-1"><noscript>Diese App braucht JavaScript.</noscript></main>
+<div id="leiste" hidden></div>
+<div id="tipp" hidden></div>
+<div id="meldung" role="status" hidden></div>
+<dialog id="dialog"></dialog>
+<input type="file" id="datei" accept=".json,application/json" hidden>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

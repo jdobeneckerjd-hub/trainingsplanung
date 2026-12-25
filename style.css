@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f2f4f7; --flaeche: #fff; --linie: #dde2e8; --text: #14191f; --leise: #59636e;
+  --akzent: #1b64be; --auf-akzent: #fff; --akzent-hell: #dfebfb; --fehler: #b72b2c;
+  --volumen: #257de0; --intensitaet: #f47230; --phase: #e6eaf0; --meso: #d6e4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101418; --flaeche: #191e24; --linie: #303842; --text: #eef1f4; --leise: #a2acb7;
+    --akzent: #6aabf1; --auf-akzent: #0b1a2b; --akzent-hell: #20385a; --fehler: #f08a8a;
+    --volumen: #338ced; --intensitaet: #e76624; --phase: #2a323c; --meso: #233851;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.45 system-ui, -apple-system, Roboto, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
+h2 { font-size: 1.125rem; }
+ul { list-style: none; }
+.leise { color: var(--leise); }
+.klein { font-size: .875rem; }
+.fehler { color: var(--fehler); }
+
+#kopf { display: flex; flex-flow: row-reverse wrap; justify-content: space-between; gap: .5rem; align-items: center;
+  padding: calc(env(safe-area-inset-top) + .5rem) max(1rem, env(safe-area-inset-right)) .5rem max(1rem, env(safe-area-inset-left)); }
+#kopf nav { display: flex; gap: .25rem; }
+#wer { font-weight: 600; max-width: 14rem; }
+@media (max-width: 47rem) { #kopf .reihe { width: 100%; justify-content: space-between; } #kopf nav { width: 100%; } #kopf nav button { flex: 1 1 auto; padding: .4rem .3rem; font-size: .9375rem; } }
+#kopf nav button { border: 0; background: none; color: var(--leise); }
+#kopf nav button[aria-current] { background: var(--flaeche); color: var(--text); }
+#sync { font-weight: 500; font-size: .875rem; border: 0; background: none; color: var(--leise); }
+main:focus-visible { outline: none !important; }
+main { padding: .5rem max(1rem, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6rem) max(1rem, env(safe-area-inset-left)); outline: none; }
+.schmal { max-width: 44rem; margin: 0 auto; }
+
+button, .knopf, select, input, textarea { font: inherit; color: var(--text); min-height: 40px; border-radius: 9px; border: 1px solid var(--linie); background: var(--flaeche); padding: .4rem .8rem; }
+button { font-weight: 600; cursor: pointer; touch-action: manipulation; }
+button.haupt { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+button.gefahr { color: var(--fehler); }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid var(--volumen); outline-offset: 1px; }
+input[type=checkbox] { min-height: 0; width: 1.2rem; height: 1.2rem; accent-color: var(--akzent); }
+input[type=color] { padding: 2px; width: 4rem; }
+textarea { width: 100%; resize: vertical; }
+label { display: grid; gap: .25rem; font-size: .875rem; color: var(--leise); }
+label > * { font-size: 1rem; width: 100%; }
+label.haken { display: flex; align-items: center; gap: .6rem; color: var(--text); font-size: 1rem; }
+label.haken input { width: 1.2rem; flex: none; }
+.reihe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.reihe.oben { margin-bottom: .75rem; }
+.reihe.oben label { display: flex; align-items: center; gap: .5rem; }
+.reihe.oben label > * { width: auto; max-width: 15rem; }
+.rechts { margin-left: auto; }
+.karte { background: var(--flaeche); border-radius: 14px; padding: 1rem; margin-top: 1rem; display: grid; gap: .75rem; }
+
+/* ---------- Jahresraster ---------- */
+.rahmen { background: var(--flaeche); border-radius: 12px; overflow-x: auto; overscroll-behavior-x: contain; }
+table.jahr { border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: .75rem; line-height: 1.2; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+.jahr th, .jahr td { border-right: 1px solid var(--linie); border-bottom: 1px solid var(--linie); height: 25px; padding: 0; text-align: center; font-weight: 400; overflow: hidden; }
+.jahr th[scope=row] { position: sticky; left: 0; z-index: 2; background: var(--flaeche); text-align: left; padding: 0 .5rem; white-space: nowrap; text-overflow: ellipsis; }
+.jahr th.unter { padding-left: 1.25rem; color: var(--leise); }
+.jahr tr.abschnitt th { text-align: left; background: var(--bg); font-weight: 650; height: 30px; }
+.jahr tr.abschnitt td { background: var(--bg); border-right: 0; }
+.jahr tr.abschnitt button { min-height: 0; padding: .1rem 0; font-size: .75rem; font-weight: 500; border: 0; background: none; color: var(--akzent); }
+.jahr td.z { cursor: cell; }
+.jahr td.z:hover { background: var(--akzent-hell); }
+.jahr td.wahl { background: var(--akzent-hell); box-shadow: inset 0 0 0 1px var(--akzent); }
+.jahr td.typ { font-weight: 650; }
+.jahr td.typ.wahl { box-shadow: inset 0 0 0 3px var(--akzent); }
+.jahr td.berechnet, .jahr td.halb { color: var(--leise); font-style: italic; }
+.jahr td.ue { background-image: linear-gradient(225deg, var(--intensitaet) 6px, transparent 6px); }
+.jahr td.monatsende, .jahr th.monatsende { border-right-color: var(--leise); }
+.jahr button.kw { min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: none; padding: 0; font-size: .75rem; }
+.jahr button.kw.heute { background: var(--akzent); color: var(--auf-akzent); }
+.jahr td.spann { padding: 1px; }
+.jahr td.spann button { display: block; width: 100%; min-height: 22px; border: 0; border-radius: 5px; background: var(--phase); font-size: .75rem; font-weight: 500; padding: .15rem .25rem; line-height: 1.2; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; }
+.jahr td.spann.meso button { background: var(--meso); }
+.jahr td.spann.inhalt button { max-height: 3.9em; text-align: left; }
+.jahr td.termin button { min-height: 0; width: 100%; height: 22px; padding: 0; border: 0; border-radius: 5px; background: var(--text); color: var(--flaeche); font-size: .75rem; }
+.jahr td.bild { height: auto; border-right: 0; }
+.legende { display: grid; gap: .35rem; font-size: .75rem; white-space: normal; }
+.legende span { display: flex; align-items: center; gap: .4rem; }
+.legende svg { flex: none; }
+svg.diagramm { display: block; }
+svg.diagramm text { fill: var(--leise); font-size: 11px; }
+
+#tipp { position: fixed; z-index: 5; pointer-events: none; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 9px; padding: .5rem .7rem; font-size: .8125rem; box-shadow: 0 4px 16px #0003; max-width: 18rem; }
+#leiste { position: fixed; z-index: 4; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 1rem); background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; box-shadow: 0 6px 24px #0004; padding: .6rem .8rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; max-width: calc(100vw - 2rem); }
+#leiste input { width: 5rem; }
+#leiste .typwahl { color: #000; min-width: 3rem; border-color: #0003; }
+#meldung { position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top) + .75rem); background: var(--text); color: var(--bg); border-radius: 10px; padding: .5rem .9rem; display: flex; gap: .75rem; align-items: center; max-width: calc(100vw - 2rem); }
+#meldung button { min-height: 32px; border: 0; background: none; color: inherit; text-decoration: underline; padding: 0 .25rem; }
+
+/* ---------- Wochenliste (Handy) ---------- */
+.wochen { display: grid; gap: .4rem; margin-top: 1rem; }
+.wochen h2 { margin-top: .75rem; font-size: 1rem; }
+.wochen button { display: grid; grid-template-columns: 4.4rem 1fr 2.2rem; gap: .6rem; align-items: center; width: 100%; text-align: left; font-weight: 400; padding: .55rem .8rem; }
+.wochen button.heute { border-color: var(--akzent); border-width: 2px; }
+.wochen strong, .wochen small { display: block; }
+.wochen small { color: var(--leise); }
+.marke { display: inline-grid; place-items: center; min-width: 2.1rem; height: 1.7rem; border-radius: 6px; font-size: .8125rem; font-weight: 650; }
+
+/* ---------- Dialoge und Listen ---------- */
+dialog { border: 0; border-radius: 16px; background: var(--flaeche); color: var(--text); padding: 1.25rem; width: min(34rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); }
+dialog::backdrop { background: #0007; }
+dialog form { display: grid; gap: .9rem; }
+.paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+.liste { display: grid; }
+.liste li { display: flex; gap: .5rem; align-items: center; border-top: 1px solid var(--linie); padding: .4rem 0; }
+.liste li:first-child { border-top: 0; }
+.liste .text { flex: 1; min-width: 0; }
+.liste .unter { padding-left: 1.25rem; }
+.liste button { min-height: 36px; padding: .2rem .7rem; }
+
+/* ---------- Phasen ---------- */
+.status { font-size: .8125rem; font-weight: 600; border-radius: 99px; padding: .15rem .7rem; background: var(--phase); }
+.phase-bereit .status { background: #187a2f; color: #fff; }
+.phase-ueberfaellig .status { background: #ffc000; color: #000; }
+.phase-laeuft { box-shadow: inset 4px 0 0 var(--akzent); }
+.haekchen { flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; font-weight: 700; background: var(--phase); }
+.haekchen.ja { background: #187a2f; color: #fff; }
+.haekchen.nein { background: #b72b2c; color: #fff; }
+.kriterium { border: 1px solid var(--linie); border-radius: 12px; padding: .75rem; margin: 0 0 .75rem; display: grid; gap: .6rem; }
+.kriterium button { justify-self: start; min-height: 36px; padding: .2rem .7rem; }
+.paar.drei { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+.hinweis { border-left: 4px solid #ffc000; padding-left: .75rem; }
+.hinweis ul { list-style: disc; padding-left: 1.1rem; }
